@@ -54,6 +54,45 @@
     .gn-link.gn-bundle { border-color:#1a1a1a; color:#1a1a1a; display:none; }
     .gn-link.gn-bundle:hover { background:#1a1a1a; color:#fff; }
 </style>
+<style>
+  /* === BB currency + brand footer === */
+  .bb-ccy{display:flex;justify-content:center;margin:0 0 24px;}
+  .bb-ccy-btn{border:1px solid #1a1a1a;background:#fff;color:#666;padding:9px 16px;font-size:11px;letter-spacing:1.5px;cursor:pointer;font-family:inherit;transition:all .15s;}
+  .bb-ccy-btn:not(:last-child){border-right:none;}
+  .bb-ccy-btn:first-child{border-radius:2px 0 0 2px;}
+  .bb-ccy-btn:last-child{border-radius:0 2px 2px;}
+  .bb-ccy-btn.active{background:#1a1a1a;color:#fff;}
+  .bb-c{font-weight:500;}
+  .bb-brand-footer{text-align:center;margin-top:22px;padding-top:16px;border-top:1px solid #1a1a1a;}
+  .bb-brand-footer .bb-slogan{font-size:10px;letter-spacing:4px;color:#666;text-transform:uppercase;}
+  .bb-brand-footer .bb-sub{font-size:8px;letter-spacing:2px;color:#bbb;margin-top:6px;text-transform:uppercase;}
+</style>
+<script>
+(function(){
+  var RATE={usd:1,gbp:0.7585,eur:0.909};
+  var SYM={usd:'$',gbp:'£',eur:'€'};
+  var c=localStorage.getItem('bb_ccy_en')||'usd';
+  if(!RATE[c])c='usd';
+  window.BB_CCY=c;
+  window.bbMoneyFmt=function(usd){
+    var n=Math.round(Number(usd)*RATE[window.BB_CCY]);
+    return SYM[window.BB_CCY]+n.toLocaleString('en-US');
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    var nodes=document.querySelectorAll('.bb-c');
+    for(var i=0;i<nodes.length;i++){nodes[i].textContent=window.bbMoneyFmt(nodes[i].getAttribute('data-usd'));}
+    var btns=document.querySelectorAll('.bb-ccy-btn');
+    for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j].getAttribute('data-c')===window.BB_CCY);}
+    var bar=document.getElementById('bbCcyBar');
+    if(bar){bar.addEventListener('click',function(e){
+      var b=e.target.closest('.bb-ccy-btn');if(!b)return;
+      var nc=b.getAttribute('data-c');if(nc===window.BB_CCY)return;
+      localStorage.setItem('bb_ccy_en',nc);location.reload();
+    });}
+  });
+})();
+</script>
+
 </head>
 <body>
   <div class="page-frame">
@@ -61,6 +100,12 @@
       <div class="brand-name">BUFFALO BOXING</div>
       <div class="brand-series">Darwin Custom Series</div>
     </div>
+<div class="bb-ccy" id="bbCcyBar">
+      <button type="button" class="bb-ccy-btn" data-c="usd">USD</button>
+      <button type="button" class="bb-ccy-btn" data-c="gbp">GBP</button>
+      <button type="button" class="bb-ccy-btn" data-c="eur">EUR</button>
+    </div>
+
 
     <div class="step-nav" id="stepNav"><button type="button" class="step-nav-item" data-href="g1.size.html"><span class="sn-num">1</span>Size</button><button type="button" class="step-nav-item" data-href="g2.leather.html"><span class="sn-num">2</span>Leather</button><button type="button" class="step-nav-item" data-href="g3.color.html"><span class="sn-num">3</span>Color</button><button type="button" class="step-nav-item" data-href="g4.customize.html"><span class="sn-num">4</span>Lettering</button><button type="button" class="step-nav-item current" data-href="g5.result.html"><span class="sn-num">5</span>Result</button></div>
 <div class="page-title">Plan Confirmation</div>
@@ -90,19 +135,19 @@
     <div class="result-item"><span class="item-label">Customization Extra Fee</span><span class="item-value" id="customExtraVal">--</span></div>
 
     <div class="final-price">
-      <div class="final-price-text">Estimated Total · Estimated Total</div>
+      <div class="final-price-text">Estimated Total</div>
       <div class="final-price-num" id="totalPrice">--</div>
       <div style="font-size:12px;color:#999;margin-top:6px;">Excluding embroidery separate quote</div>
     </div>
 
     <div class="note">
-      1. Chinese character metal molds and small-pattern hot stamping are +$5 / £4 each; logo replacement plate is +$10 / £8. All included in the automatic total.<br>
-      2. Embroidery logo and embroidery small patterns are quoted by our team based on complexity (+$15–45 / £12–35). Not included in the automatic total.<br>
+      1. Chinese character metal molds and small-pattern hot stamping are +$5 each; logo replacement plate is +$10. All included in the automatic total.<br>
+      2. Embroidery logos and embroidery small patterns are quoted by our team based on complexity (+$15–45). Not included in the automatic total.<br>
       3. Final exotic leather and price are subject to our team confirmation.<br>
       4. After copying, send the plan to our team to place the order. Final price is subject to our confirmation.
     </div>
 
-    <div class="policy-note">All base prices include international shipping and standard import duties &amp; taxes, with no extra charges on delivery under normal circumstances. If import tariff policies change significantly and unexpectedly during production, we will contact you to confirm. Custom production takes about 1 month, followed by international delivery in 7–14 working days. Custom products cannot be returned or exchanged except for quality issues; for a confirmed quality problem, we cover the return cost or remake the item for you.</div>
+    <div class="policy-note">All base prices include international shipping and standard import duties &amp; taxes, with no extra charges on delivery under normal circumstances. If import tariff policies change significantly and unexpectedly during production, we will contact you to confirm. Custom production takes about 1 month, followed by international delivery in 7-14 working days. Custom products cannot be returned or exchanged except for quality issues; for a confirmed quality problem, we cover the return cost or remake the item for you.</div>
 
     <div class="btn-group">
       <button class="prev-btn" id="prevBtn" type="button">BACK · Back to Edit</button>
@@ -116,6 +161,11 @@
       <a class="gn-link" href="../index.html">Back to customizer home · add/change quantity</a>
       <a class="gn-link gn-bundle" id="gnBundle" href="../bundle.html">Back to Bundle Summary</a>
     </div>
+<div class="bb-brand-footer">
+      <div class="bb-slogan">CRAFT IS HUMAN</div>
+      <div class="bb-sub">BUFFALO BOXING</div>
+    </div>
+
     </div>
 
   <script>
@@ -157,7 +207,6 @@
     const basePrice = parseInt(LS.get('basePrice'),10) || 0;
     const colorExtra = parseInt(LS.get('colorExtra'),10) || 0;
     const customExtra = parseInt(LS.get('customExtra'),10) || 0;
-    function bbMoney(usd){ return '$' + usd + ' / £' + Math.round(usd / 1.32); }
     let areaColors = {};
     try { areaColors = JSON.parse(LS.get('areaColors')) || {}; } catch (e) {}
     let opt = {};
@@ -165,156 +214,226 @@
 
     document.getElementById('sizeVal').textContent = size ? size + ' oz' : 'Not Selected';
     document.getElementById('leatherVal').textContent = leather;
+    function bbMoney(usd){ return window.bbMoneyFmt(usd); }
     document.getElementById('baseVal').textContent = bbMoney(basePrice);
     document.getElementById('colorExtraVal').textContent = bbMoney(colorExtra);
     document.getElementById('customExtraVal').textContent = bbMoney(customExtra);
 
-    // Area Colors
-    const colorList = document.getElementById('colorList');
-    for (let i = 1; i <= 8; i++) {
-      const hex = areaColors[i];
-      const row = document.createElement('div');
-      row.className = 'color-item';
-      if (hex) {
-        row.innerHTML = `<span>No.${i} · ${AREA_NAME[i]}</span>
-          <span><span class="color-swatch" style="background:${hex};"></span>${COLOR_NAME[hex] || hex}</span>`;
-      } else {
-        row.innerHTML = `<span>No.${i} · ${AREA_NAME[i]}</span><span style="color:#ccc;">Not Selected</span>`;
-      }
-      colorList.appendChild(row);
-    }
-
-    const printText = v => ({gold:'Gold Foil',silver:'Silver Foil',original:'OriginalHot Stamping'}[v] || v);
+    /* ===== 文本/颜色工具 ===== */
+    const printText = v => ({gold:'Gold Foil',silver:'Silver Foil',original:'Original Hot Stamping'}[v] || v);
     const engFontText = v => v === 'cursive' ? 'Cursive' : 'Regular';
     const chFontText = v => v === 'song' ? 'Serif' : 'Handwriting';
-    const mixedFontText = v => v === 'cursive' ? 'Cursive/Handwriting' : 'Regular / Serif';
+    const mixedFontText = v => v === 'cursive' ? 'Cursive/Handwriting' : 'Regular/Serif';
     const stitchText = v => v === 'inner' ? 'Inner Stitch' : 'Outer Stitch';
+    const cname = hex => COLOR_NAME[hex] || hex;
+    const WILD_COLOR = '#452E22';
+    const isWildL = leather.indexOf('Wild Buffalo Leather') !== -1;
+    const isRareL = /Shark Skin|Crocodile Skin|Ostrich Skin|Lizard Skin/.test(leather);
 
-    // Logo Configuration
-    let logoHtml = '';
-    const lt = opt.logoType || 'original';
-    if (lt === 'text') {
-      const tc = opt.textContent || 'brand';
-      if (tc === 'custom') {
-        let s = `Text Logo（Wrist Front）· Custom Text「${opt.textLogoCustom}」· ${mixedFontText(opt.textLogoFont)} · ${printText(opt.textPrint)}`;
-        if (/[一-龥]/.test(opt.textLogoCustom || '')) s += ' (Chinese character metal mold, +$5 / £4)';
-        logoHtml += `<div class="custom-detail">${s}</div>`;
+    /* ===== 归一化 Logo 数据（新版按手 + 旧版扁平兼容） ===== */
+    function defaultLogoCfg() {
+      return { logoType:'original', textContent:'brand', textLogoCustom:'', textLogoFont:'normal',
+        textPrint:'gold', coloredLogo:'#FFFFFF', logoStitch:'outer', logoReplace:'no', logoPattern:'1' };
+    }
+    const patternNo = v => v === '2' ? '2' : '1';
+    const patternLabel = v => 'Own Pattern ' + patternNo(v);
+    let logoMode = opt.logoMode || 'same';
+    let logoL, logoR;
+    if (opt.logoMode) {
+      logoL = Object.assign(defaultLogoCfg(), opt.logoL || {});
+      logoR = Object.assign(defaultLogoCfg(), opt.logoR || {});
+      [logoL, logoR].forEach(c => { c.logoPattern = patternNo(c.logoPattern); });
+    } else if (opt.logoType) {
+      const c = defaultLogoCfg();
+      ['logoType','textContent','textLogoCustom','textLogoFont','textPrint','coloredLogo','logoStitch','logoReplace']
+        .forEach(f => { if (opt[f] !== undefined) c[f] = opt[f]; });
+      logoL = c; logoR = Object.assign(defaultLogoCfg(), c);
+    } else { logoL = defaultLogoCfg(); logoR = defaultLogoCfg(); }
+
+    const usedHex = new Set(Object.values(areaColors).filter(Boolean));
+
+    /* ===== 单只手的 Logo 行 ===== */
+    function logoTypeRows(c) {
+      const rows = [];
+      if (c.logoType === 'text') {
+        if (c.textContent === 'custom') {
+          const txt = `Text Logo (Wrist Front) · Custom Text「${c.textLogoCustom}」· ${mixedFontText(c.textLogoFont)} · ${printText(c.textPrint)}`;
+          rows.push({ t:'detail', text:txt, fee:/[一-龥]/.test(c.textLogoCustom || '') ? 5 : 0 });
+        } else {
+          rows.push({ t:'detail', text:`Text Logo (Wrist Front) · Brand Text · ${printText(c.textPrint)}` });
+        }
+      } else if (c.logoType === 'colored') {
+        rows.push({ t:'detail', text:`Colored Logo · ${cname(c.coloredLogo)} · ${stitchText(c.logoStitch)}`,
+          fee:usedHex.has(c.coloredLogo) ? 0 : 10 });
+      } else if (c.logoType === 'none') {
+        rows.push({ t:'detail', text:'No Logo' });
+      } else if (c.logoType === 'embroidery') {
+        rows.push({ t:'detail', quote:true, text:'Embroidery Logo · contact our team to confirm the design, quoted separately, not included in the automatic total' });
       } else {
-        logoHtml += `<div class="custom-detail">Text Logo（Wrist Front）· Brand Text · ${printText(opt.textPrint)}</div>`;
+        rows.push({ t:'detail', text:`Original Logo · ${stitchText(c.logoStitch)}` });
       }
-    } else if (lt === 'colored') {
-      logoHtml += `<div class="custom-detail">Colored Logo · ${COLOR_NAME[opt.coloredLogo] || opt.coloredLogo} · ${stitchText(opt.logoStitch)}</div>`;
-    } else if (lt === 'none') {
-      logoHtml += `<div class="custom-detail">No Logo</div>`;
-    } else if (lt === 'embroidery') {
-      logoHtml += `<div class="custom-detail">Embroidery Logo · separate quote, contact our team</div>`;
-    } else {
-      logoHtml += `<div class="custom-detail">Original Logo · ${stitchText(opt.logoStitch)}</div>`;
+      if (c.logoType === 'original' || c.logoType === 'colored') {
+        if (c.logoReplace === 'yes') rows.push({ t:'detail',
+          text:`Pattern Source · Replace with Own Pattern ${patternNo(c.logoPattern)} (line art image required)` });
+        else rows.push({ t:'detail', text:'Pattern Source · Keep Brand Logo' });
+      }
+      return rows;
     }
-    document.getElementById('logoDetail').innerHTML = logoHtml;
 
-    // Inner Wrist Lettering
-    let printHtml = '';
-    if (opt.leftEng) {
-      printHtml += `<div class="custom-detail">Left Hand: English/numbers「${opt.leftEng}」· ${engFontText(opt.leftEngFont)} · ${printText(opt.leftPrint)}</div>`;
-    } else if (opt.leftCh) {
-      printHtml += `<div class="custom-detail">Left Hand: Chinese Characters「${opt.leftCh}」· ${chFontText(opt.leftChFont)} · ${printText(opt.leftPrint)} (Metal Mold, +$5 / £4)</div>`;
-    } else {
-      printHtml += `<div class="custom-detail">Left Hand: Not Customized</div>`;
+    /* 收集所有替换的不同图案编号（按不同图案个数计铜模费） */
+    function distinctReplacePatterns() {
+      const names = new Set();
+      const hands = logoMode === 'same' ? [logoL] : [logoL, logoR];
+      hands.forEach(c => {
+        if ((c.logoType === 'original' || c.logoType === 'colored') && c.logoReplace === 'yes')
+          names.add(patternNo(c.logoPattern));
+      });
+      return names;
     }
-    if (opt.rightEng) {
-      printHtml += `<div class="custom-detail">Right Hand: English/numbers「${opt.rightEng}」· ${engFontText(opt.rightEngFont)} · ${printText(opt.rightPrint)}</div>`;
-    } else if (opt.rightCh) {
-      printHtml += `<div class="custom-detail">Right Hand: Chinese Characters「${opt.rightCh}」· ${chFontText(opt.rightChFont)} · ${printText(opt.rightPrint)} (Metal Mold, +$5 / £4)</div>`;
-    } else {
-      printHtml += `<div class="custom-detail">Right Hand: Not Customized</div>`;
-    }
-    document.getElementById('printDetail').innerHTML = printHtml;
 
-    // Small Patterns
+    /* ===== 配色额外费（复刻 g3 口径，逐行说明） ===== */
+    function colorExtraBreakdown() {
+      const a123 = new Set(), a456 = new Set();
+      const rareAnchor = areaColors[2];
+      const isRareZone = i => {
+        if (!isRareL) return false;
+        if (i === 2) return true;
+        if (i === 5 || i === 7) return !!(rareAnchor && areaColors[i] === rareAnchor);
+        return false;
+      };
+      for (let i = 1; i <= 8; i++) {
+        const col = areaColors[i];
+        if (!col) continue;
+        if (isRareZone(i)) continue;
+        if (col === WILD_COLOR) continue;
+        if (i <= 3) a123.add(col); else a456.add(col);
+      }
+      const new456 = new Set();
+      a456.forEach(c => { if (!a123.has(c)) new456.add(c); });
+      const free123 = isWildL ? 3 : 2;
+      const free456 = isWildL ? 2 : 1;
+      const over123 = Math.max(0, a123.size - free123);
+      const over456 = Math.max(0, new456.size - free456);
+      const rows = [];
+      if (over123) rows.push({ t:'detail', text:`Areas 1-3 extra colors (free quota ${free123}, exceeded by ${over123})`, fee:over123 * 70 });
+      if (over456) rows.push({ t:'detail', text:`Areas 4-8 extra new colors (free quota ${free456}, exceeded by ${over456})`, fee:over456 * 40 });
+      return rows;
+    }
+
+    /* ===== 组装方案（屏幕与复制共用的单一数据源） ===== */
+    const plan = [
+      { id:'colorList', rows:[] },
+      { id:'logoDetail', rows:[] },
+      { id:'printDetail', rows:[] },
+      { id:'smallDetail', rows:[] },
+      { id:'handEmbroideryDetail', rows:[] }
+    ];
+    const sec = id => plan.find(s => s.id === id);
+
+    for (let i = 1; i <= 8; i++) sec('colorList').rows.push({ t:'color', no:i, name:AREA_NAME[i], hex:areaColors[i] });
+    colorExtraBreakdown().forEach(r => sec('colorList').rows.push(r));
+
+    if (logoMode === 'same') {
+      sec('logoDetail').rows.push({ t:'hand', text:'Both Hands (Left & Right Same)' });
+      logoTypeRows(logoL).forEach(r => sec('logoDetail').rows.push(r));
+    } else {
+      sec('logoDetail').rows.push({ t:'hand', text:'Left Hand' });
+      logoTypeRows(logoL).forEach(r => sec('logoDetail').rows.push(r));
+      sec('logoDetail').rows.push({ t:'hand', text:'Right Hand' });
+      logoTypeRows(logoR).forEach(r => sec('logoDetail').rows.push(r));
+    }
+    const replaceNames = distinctReplacePatterns();
+    if (replaceNames.size) {
+      sec('logoDetail').rows.push({ t:'detail',
+        text:`Own Pattern Mold Fee (${replaceNames.size} distinct pattern(s): ${[...replaceNames].map(patternLabel).join(', ')})`,
+        fee:replaceNames.size * 10 });
+    }
+
+    function wristRow(side, lab) {
+      const eng = opt[side + 'Eng'], ch = opt[side + 'Ch'];
+      if (eng) return { t:'detail', text:`${lab}: English/numbers「${eng}」· ${engFontText(opt[side+'EngFont'])} · ${printText(opt[side+'Print'])}` };
+      if (ch) return { t:'detail', text:`${lab}: Chinese Characters「${ch}」· ${chFontText(opt[side+'ChFont'])} · ${printText(opt[side+'Print'])}`, fee:5 };
+      return { t:'detail', text:`${lab}: Not Customized` };
+    }
+    sec('printDetail').rows.push(wristRow('left','Left Hand'), wristRow('right','Right Hand'));
+
     const smallPatterns = Array.isArray(opt.smallPatterns) ? opt.smallPatterns : [];
-    let smallHtml = '';
     if (smallPatterns.length) {
       smallPatterns.forEach((it, idx) => {
-        let s;
-        if (it.craft === 'embroidery') {
-          s = `Small Patterns ${idx + 1}: Embroidery (${POS_NAME[it.pos] || it.pos}, +$15–45 / £12–35, contact our team, not included in the automatic total)`;
-        } else {
-          s = `Small Patterns ${idx + 1}: Hot Stamping (${POS_NAME[it.pos] || it.pos}, ${printText(it.print)}, +$5 / £4)`;
-        }
-        smallHtml += `<div class="custom-detail">${s}</div>`;
+        if (it.craft === 'embroidery')
+          sec('smallDetail').rows.push({ t:'detail', quote:true,
+            text:`Small Pattern ${idx+1}: Embroidery (${POS_NAME[it.pos]||it.pos}) · contact our team to confirm the design, +$15–45, not included in the automatic total` });
+        else
+          sec('smallDetail').rows.push({ t:'detail', fee:5,
+            text:`Small Pattern ${idx+1}: Hot Stamping (${POS_NAME[it.pos]||it.pos}, ${printText(it.print)})` });
       });
-    } else {
-      smallHtml = '<div class="custom-detail">Small Patterns: Not Added</div>';
-    }
-    document.getElementById('smallDetail').innerHTML = smallHtml;
+    } else sec('smallDetail').rows.push({ t:'detail', text:'No Small Patterns Added' });
 
-    const handEmbText = opt.handEmbroidery === 'yes'
-      ? 'Hand back embroidery added (+$15–45 / £12–35, provide the pattern and contact our team, not included in the automatic total)'
-      : 'Not Added';
-    document.getElementById('handEmbroideryDetail').innerHTML = `<div class="custom-detail">${handEmbText}</div>`;
+    if (opt.handEmbroidery === 'yes')
+      sec('handEmbroideryDetail').rows.push({ t:'detail', quote:true,
+        text:'Hand Back Embroidery Added · contact our team to confirm the design, +$15–45, provide the pattern, not included in the automatic total' });
+    else sec('handEmbroideryDetail').rows.push({ t:'detail', text:'Not Added' });
 
+    /* ===== 渲染：屏幕 ===== */
+    plan.forEach(s => {
+      const box = document.getElementById(s.id);
+      s.rows.forEach(r => {
+        const d = document.createElement('div');
+        if (r.t === 'color') {
+          d.className = 'color-item';
+          if (r.hex) d.innerHTML = `<span>No.${r.no} · ${r.name}</span>
+            <span><span class="color-swatch" style="background:${r.hex};"></span>${cname(r.hex)}</span>`;
+          else d.innerHTML = `<span>No.${r.no} · ${r.name}</span><span style="color:#ccc;">Not Selected</span>`;
+        } else if (r.t === 'hand') {
+          d.className = 'custom-detail';
+          d.style.fontWeight = '600'; d.style.marginTop = '10px';
+          d.textContent = r.text;
+        } else {
+          d.className = 'custom-detail';
+          if (r.quote) d.style.color = '#666';
+          d.textContent = r.text + (r.fee ? ` (+$${r.fee})` : '');
+        }
+        box.appendChild(d);
+      });
+    });
+
+    /* ===== 渲染：复制文本 ===== */
     const total = basePrice + colorExtra + customExtra;
     document.getElementById('totalPrice').textContent = bbMoney(total);
-
-    /* ============ Copy Plan ============ */
+    const TITLE_MAP = { colorList:'Area Colors:', logoDetail:'Logo Configuration:', printDetail:'Inner Wrist Lettering:',
+      smallDetail:'Small Patterns:', handEmbroideryDetail:'Hand Back Embroidery:' };
     function buildText() {
-      let lines = [];
+      const lines = [];
       lines.push('BUFFALO BOXING · Darwin Series Boxing Gloves Custom Plan');
       lines.push('────────────────────');
-      lines.push('Glove Size: ' + (size ? size + ' oz' : 'Not Selected'));
-      lines.push('Leather Type: ' + leather);
-      lines.push('Area Colors:');
-      for (let i = 1; i <= 8; i++) {
-        const hex = areaColors[i];
-        if (hex) lines.push(`  No.${i} ${AREA_NAME[i]}: ${COLOR_NAME[hex] || hex}`);
-      }
-      lines.push('Logo Configuration:');
-      if (lt === 'text') {
-        const tc = opt.textContent || 'brand';
-        if (tc === 'custom') {
-          let s = '  Text Logo（Wrist Front）· Custom Text「' + opt.textLogoCustom + '」· ' + mixedFontText(opt.textLogoFont) + ' · ' + printText(opt.textPrint);
-          if (/[一-龥]/.test(opt.textLogoCustom || '')) s += ' (Chinese character metal mold, +$5 / £4)';
-          lines.push(s);
-        } else {
-          lines.push('  Text Logo (Wrist Front) · Brand Text · ' + printText(opt.textPrint));
-        }
-      } else if (lt === 'colored') {
-        lines.push(`  Colored Logo · ${COLOR_NAME[opt.coloredLogo] || opt.coloredLogo} · ${stitchText(opt.logoStitch)}`);
-      } else if (lt === 'none') {
-        lines.push('  No Logo');
-      } else if (lt === 'embroidery') {
-        lines.push('  Embroidery Logo · separate quote, contact our team');
-      } else {
-        lines.push('  Original Logo · ' + stitchText(opt.logoStitch));
-      }
-      lines.push('Inner Wrist Lettering:');
-      if (opt.leftEng) lines.push(`  Left Hand: English/numbers「${opt.leftEng}」· ${engFontText(opt.leftEngFont)} · ${printText(opt.leftPrint)}`);
-      else if (opt.leftCh) lines.push(`  Left Hand: Chinese Characters「${opt.leftCh}」· ${chFontText(opt.leftChFont)} · ${printText(opt.leftPrint)} (Metal Mold, +$5 / £4)`);
-      if (opt.rightEng) lines.push(`  Right Hand: English/numbers「${opt.rightEng}」· ${engFontText(opt.rightEngFont)} · ${printText(opt.rightPrint)}`);
-      else if (opt.rightCh) lines.push(`  Right Hand: Chinese Characters「${opt.rightCh}」· ${chFontText(opt.rightChFont)} · ${printText(opt.rightPrint)} (Metal Mold, +$5 / £4)`);
-      lines.push('Small Patterns:');
-      if (smallPatterns.length) {
-        smallPatterns.forEach((it, idx) => {
-          let s;
-          if (it.craft === 'embroidery') {
-            s = '  Small Patterns ' + (idx + 1) + ': Embroidery (' + (POS_NAME[it.pos] || it.pos) + ', +$15–45 / £12–35, contact our team, not included in the automatic total)';
+      plan.forEach(s => {
+        lines.push(TITLE_MAP[s.id]);
+        s.rows.forEach(r => {
+          if (r.t === 'color') {
+            if (r.hex) lines.push(`  No.${r.no} ${r.name}: ${cname(r.hex)}`);
+          } else if (r.t === 'hand') {
+            lines.push(r.text);
           } else {
-            s = '  Small Patterns ' + (idx + 1) + ': Hot Stamping (' + (POS_NAME[it.pos] || it.pos) + ', ' + printText(it.print) + ', +$5 / £4)';
+            lines.push('  ' + r.text + (r.fee ? ` (+$${r.fee})` : ''));
           }
-          lines.push(s);
         });
-      } else {
-        lines.push('  Not Added');
-      }
-      lines.push('Hand Back Embroidery: ' + (opt.handEmbroidery === 'yes'
-        ? 'Added (+$15–45 / £12–35, provide the pattern and contact our team, not included in the automatic total)'
-        : 'Not Added'));
+      });
       lines.push('Fees: Base ' + bbMoney(basePrice) + ' + Color ' + bbMoney(colorExtra) + ' + Customization ' + bbMoney(customExtra));
       lines.push('Estimated Total (excluding separate embroidery quotes): ' + bbMoney(total));
       lines.push('────────────────────');
       return lines.join('\n');
     }
+
+    /* ===== 对账校验（逐项费用之和必须等于配色+定制） ===== */
+    (function reconcile() {
+      let feeSum = 0;
+      plan.forEach(s => s.rows.forEach(r => { if (r.fee) feeSum += r.fee; }));
+      const expected = colorExtra + customExtra;
+      if (feeSum !== expected) console.error('Reconcile failed: item fees', feeSum, 'expected', expected);
+      if (total !== basePrice + colorExtra + customExtra) console.error('Total reconcile failed');
+      window.__bbReconcile = { feeSum, expected, ok:feeSum === expected };
+      window.__bbBuildText = buildText;
+    })();
 
     function fallbackCopy(text) {
       const ta = document.createElement('textarea');
