@@ -407,6 +407,7 @@
       lines.push('BUFFALO BOXING · Darwin Series Boxing Gloves Custom Plan');
       lines.push('────────────────────');
       lines.push('Glove Size: ' + (size ? size + ' oz' : 'Not Selected'));
+      lines.push('Leather Type: ' + leather);
       plan.forEach(s => {
         lines.push(TITLE_MAP[s.id]);
         s.rows.forEach(r => {
